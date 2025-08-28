@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cabinet Tech - Développement d'Applications</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50 text-gray-800">
+<button onclick="logout()" class="bg-red-600 text-white px-4 py-2 rounded">Se déconnecter</button>
+  
+  <!-- Navbar -->
+  <nav class="bg-white shadow-md fixed w-full top-0 left-0 z-50">
+    <div class="container mx-auto flex justify-between items-center py-3 px-6">
+      <h1 class="text-xl font-bold text-blue-600">Cabinet Tech</h1>
+      <ul class="flex space-x-6">
+        <li><a href="#home" class="hover:text-blue-600">Accueil</a></li>
+        <li><a href="#services" class="hover:text-blue-600">Services</a></li>
+        <li><a href="#order" class="hover:text-blue-600">Commander</a></li>
+        <li><a href="#contact" class="hover:text-blue-600">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="home" class="h-screen flex items-center justify-center bg-gradient-to-r from-blue-500 to-indigo-600 text-white">
+    <div class="text-center">
+      <h2 class="text-4xl font-bold mb-4">Votre partenaire digital</h2>
+      <p class="text-lg mb-6">Développement d’applications web, mobiles et logicielles sur mesure.</p>
+      <a href="#order" class="bg-white text-blue-600 font-semibold px-6 py-3 rounded-lg shadow hover:bg-gray-100">Lancer un projet</a>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services" class="py-20 container mx-auto px-6">
+    <h3 class="text-3xl font-bold text-center mb-12">Nos Services</h3>
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="bg-white p-6 shadow rounded-lg">
+        <h4 class="text-xl font-semibold mb-2">Applications Web</h4>
+        <p>Sites e-commerce, plateformes en ligne, ERP et CRM personnalisés.</p>
+      </div>
+      <div class="bg-white p-6 shadow rounded-lg">
+        <h4 class="text-xl font-semibold mb-2">Applications Mobiles</h4>
+        <p>Apps Android et iOS modernes, ergonomiques et rapides.</p>
+      </div>
+      <div class="bg-white p-6 shadow rounded-lg">
+        <h4 class="text-xl font-semibold mb-2">Logiciels sur mesure</h4>
+        <p>Outils métiers adaptés à vos besoins spécifiques et sécurisés.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Commander -->
+<section id="order" class="py-20 bg-gray-100">
+  <div class="container mx-auto px-6">
+    <h3 class="text-3xl font-bold text-center mb-12">Laissez votre commande</h3>
+    <form id="orderForm" class="max-w-2xl mx-auto bg-white p-8 shadow rounded-lg">
+      <div class="mb-4">
+        <label class="block font-semibold mb-2">Nom complet</label>
+        <input type="text" id="name" required class="w-full border px-4 py-2 rounded">
+      </div>
+      <div class="mb-4">
+        <label class="block font-semibold mb-2">Email</label>
+        <input type="email" id="email" required class="w-full border px-4 py-2 rounded">
+      </div>
+      
+      <div class="mb-4">
+  <label class="block font-semibold mb-2">Montant estimé (USD)</label>
+  <input type="text" id="amount" readonly class="w-full border px-4 py-2 rounded bg-gray-100">
+</div>
+
+
+      <div class="mb-4">
+        <label class="block font-semibold mb-2">Type de projet</label>
+       <select id="projectType" class="w-full border px-4 py-2 rounded">
+  <option value="Application Web">Application Web </option>
+  <option value="Application Mobile">Application Mobile </option>
+  <option value="Logiciel">Logiciel </option>
+  <option value="Autre">Autre </option>
+</select>
+
+      </div>
+      <div class="mb-4">
+        <label class="block font-semibold mb-2">Description du projet</label>
+        <textarea id="description" rows="4" class="w-full border px-4 py-2 rounded"></textarea>
+      </div>
+
+      <!-- Paiement Mobile -->
+      <div class="mb-4">
+        <label class="block font-semibold mb-2">Méthode de paiement</label>
+        <select id="paymentMethod" class="w-full border px-4 py-2 rounded" onchange="togglePaymentFields()">
+          <option value="">-- Choisissez une méthode --</option>
+          <option value="mpesa">M-Pesa</option>
+          <option value="airtel">Airtel Money</option>
+          <option value="orange">Orange Money</option>
+        </select>
+      </div>
+      <div id="phoneField" class="mb-4 hidden">
+        <label class="block font-semibold mb-2">Numéro Mobile Money</label>
+        <input type="tel" id="phone" placeholder="+243 970 000 000" class="w-full border px-4 py-2 rounded">
+      </div>
+      
+      <button type="submit" class="bg-blue-600 text-white font-semibold px-6 py-3 rounded hover:bg-blue-700">Envoyer la commande</button>
+    </form>
+    <p id="confirmation" class="text-center text-green-600 font-semibold mt-6 hidden">✅ Merci ! Votre commande a été enregistrée.</p>
+  </div>
+</section>
+
+<!-- Script -->
+<script src="index.js">
+</script>
+
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin - Liste des commandes</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+  <!-- Navbar -->
+  <nav class="bg-blue-600 text-white p-4">
+    <h1 class="text-xl font-bold">📋 Espace Admin - Commandes Clients</h1>
+  </nav>
+
+  <!-- Section commandes -->
+  <section class="container mx-auto py-10 px-4">
+    <div class="flex justify-between items-center mb-6">
+      <h2 class="text-2xl font-bold">Commandes reçues</h2>
+      <button id="refreshBtn" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">🔄 Actualiser</button>
+    </div>
+
+    <div class="overflow-x-auto bg-white shadow rounded-lg">
+      <table class="min-w-full table-auto border">
+        <thead class="bg-gray-100">
+          <tr>
+            <th class="border px-4 py-2">ID</th>
+            <th class="border px-4 py-2">Nom</th>
+            <th class="border px-4 py-2">Email</th>
+            <th class="border px-4 py-2">Type de projet</th>
+             <th class="border px-4 py-2">Montant (USD)</th>
+            <th class="border px-4 py-2">Description</th>
+            <th class="border px-4 py-2">Date</th>
+            <th class="border px-4 py-2">Statut</th>
+            <th class="border px-4 py-2">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="ordersTable">
+          <tr><td colspan="8" class="text-center p-4">Chargement des commandes...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Script -->
+  <script src="admin.js"> 
+  </script>
+</body>
+</html>
